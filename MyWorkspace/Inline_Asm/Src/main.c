@@ -39,11 +39,12 @@ int main(void)
 	//to read CONTROL register and store the value to the variable control_reg
 	__asm volatile ("MRS %0,CONTROL": "=r"(control_reg));
 
+	//that is used to pass C variables into the non-memory mapped registers
 	int var1=10,var2;
 	__asm volatile ("MOV %0,%1":"=r"(var2):"r"(var1));
 
+	//pointer logic in this, because why not, lmaoo
 	int p1, *p2;
-
 	p2=(int *)0x20000008;
 
 	__asm volatile("LDR %0,[%1]":"=r"(p1):"r"(p2));
